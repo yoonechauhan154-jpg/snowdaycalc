@@ -227,7 +227,7 @@ function page({ title, description, canonical, jsonld, bodyHtml, extraHead, isAr
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#2c5aa0">
+<meta name="theme-color" content="#123f6d">
 
 <meta property="og:type" content="${isArticle ? 'article' : 'website'}">
 <meta property="og:title" content="${esc(title)}">
@@ -249,14 +249,14 @@ ${isArticle ? `<meta property="article:published_time" content="${esc(dp)}">
 ${extraHead || ''}
 <link rel="stylesheet" href="${isArticle ? '../../assets/css/styles.css' : '../assets/css/styles.css'}">
 ${isArticle ? '<link rel="stylesheet" href="../../assets/css/blog.css">' : '<link rel="stylesheet" href="../assets/css/blog.css">'}
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#10052;</text></svg>">
+<link rel="icon" href="${isArticle ? '../../assets/favicon.svg' : '../assets/favicon.svg'}" type="image/svg+xml">
 ${jsonld}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header blog-header">
   <div class="wrap">
-    <p class="blog-brand"><span aria-hidden="true" class="blog-flake">&#10052;</span> Snow Day Calculator</p>
+    <p class="blog-brand"><span aria-hidden="true" class="blog-flake"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2v20M4.2 7l15.6 10M19.8 7L4.2 17"/><path d="M12 5.4l-2-2M12 5.4l2-2M12 18.6l-2 2M12 18.6l2 2"/><path d="M6.5 9.1L3.7 8.5M6.5 9.1l-.6-2.8M17.5 14.9l2.8.6M17.5 14.9l.6 2.8"/><path d="M17.5 9.1l2.8-.6M17.5 9.1l.6-2.8M6.5 14.9l-2.8.6M6.5 14.9l-.6 2.8"/></g></svg></span> Snow Day Calculator</p>
     <nav class="blog-nav" aria-label="Main">
       <a href="${isArticle ? '../../' : '../'}">Calculator</a>
       <a href="${isArticle ? '../' : './'}" aria-current="page">Guides</a>

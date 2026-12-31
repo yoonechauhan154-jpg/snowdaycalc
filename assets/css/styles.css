@@ -5,18 +5,20 @@
    ============================================================ */
 
 :root {
-  --sky-deep:   #1e4a8f;
-  --sky:        #2c5aa0;
-  --sky-light:  #4a9eff;
-  --ice:        #e8f2ff;
-  --ice-2:      #d4e8ff;
+  --sky-deep:   #123f6d;
+  --sky:        #17548f;
+  --sky-light:  #5b9bd9;
+  --ice:        #eef4fb;
+  --ice-2:      #dbe9f6;
   --white:      #ffffff;
-  --ink:        #12263f;
-  --ink-2:      #3d5878;
-  --ink-3:      #6b87a8;
-  --border:     #c8dcf2;
-  --radius:     14px;
-  --shadow:     0 2px 4px rgba(30, 74, 143, .06), 0 8px 24px rgba(30, 74, 143, .08);
+  --ink:        #0f2238;
+  --ink-2:      #40566e;
+  --ink-3:      #64798f;
+  --border:     #dde7f2;
+  --line:       #dde7f2;
+  --brand-soft: #eef4fb;
+  --radius:     20px;
+  --shadow:     0 1px 2px rgba(15, 34, 56, .04), 0 12px 32px rgba(15, 34, 56, .07);
   --low:        #16a34a;
   --mid:        #f59e0b;
   --high:       #dc2626;
@@ -33,7 +35,7 @@ body {
   font-size: 16px;
   line-height: 1.6;
   color: var(--ink);
-  background: var(--ice);
+  background: linear-gradient(180deg, #f7fafd 0, #eef4fb 340px, #f4f7fb 100%);
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
 }
@@ -48,14 +50,14 @@ body {
   pointer-events: none;
   z-index: 0;
   background-image:
-    radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,.9), transparent),
-    radial-gradient(1.5px 1.5px at 90px 80px, rgba(255,255,255,.75), transparent),
-    radial-gradient(2px 2px at 160px 20px, rgba(255,255,255,.65), transparent),
-    radial-gradient(1px 1px at 240px 110px, rgba(255,255,255,.85), transparent),
-    radial-gradient(2.5px 2.5px at 310px 60px, rgba(255,255,255,.55), transparent),
-    radial-gradient(1.5px 1.5px at 380px 150px, rgba(255,255,255,.8), transparent);
+    radial-gradient(2px 2px at 20px 30px, rgba(91,155,217,.28), transparent),
+    radial-gradient(1.5px 1.5px at 90px 80px, rgba(91,155,217,.2), transparent),
+    radial-gradient(2px 2px at 160px 20px, rgba(91,155,217,.16), transparent),
+    radial-gradient(1px 1px at 240px 110px, rgba(91,155,217,.24), transparent),
+    radial-gradient(2.5px 2.5px at 310px 60px, rgba(91,155,217,.14), transparent),
+    radial-gradient(1.5px 1.5px at 380px 150px, rgba(91,155,217,.22), transparent);
   background-size: 420px 260px;
-  opacity: .75;
+  opacity: .8;
   animation: snowfall 22s linear infinite;
 }
 
@@ -74,7 +76,7 @@ body > *:not(.snow-bg) { position: relative; z-index: 1; }
 
 .site-header {
   text-align: center;
-  padding: 30px 0 8px;
+  padding: 36px 0 10px;
 }
 
 .site-title {
@@ -93,17 +95,11 @@ body > *:not(.snow-bg) { position: relative; z-index: 1; }
   width: .82em;
   height: .82em;
   flex: none;
-  color: var(--sky-light);
-  animation: flake-spin 14s linear infinite;
-}
-
-@keyframes flake-spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .site-flake { animation: none; }
+  color: #eaf3fd;
+  background: var(--sky-deep);
+  border-radius: 22%;
+  padding: .16em;
+  box-shadow: 0 6px 16px rgba(18, 63, 109, .22);
 }
 
 .site-tagline {
@@ -119,8 +115,18 @@ body > *:not(.snow-bg) { position: relative; z-index: 1; }
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 22px 20px;
+  padding: 26px 22px;
   margin: 20px 0 30px;
+  animation: rise .5s cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calculator-card { animation: none; }
 }
 
 .calc-form { display: block; }
@@ -170,7 +176,7 @@ input[type="text"], select {
   color: var(--ink);
   background: #fbfdff;
   border: 1.5px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   transition: border-color .15s, box-shadow .15s;
 }
 
@@ -179,7 +185,7 @@ input[type="text"], select {
 input:focus, select:focus {
   outline: none;
   border-color: var(--sky-light);
-  box-shadow: 0 0 0 3px rgba(74, 158, 255, .2);
+  box-shadow: 0 0 0 3px rgba(91, 155, 217, .22);
   background: #fff;
 }
 
@@ -252,17 +258,17 @@ select {
   font-weight: 700;
   font-family: inherit;
   color: #fff;
-  background: linear-gradient(135deg, var(--sky-light), var(--sky));
+  background: var(--sky-deep);
   border: none;
-  border-radius: 10px;
+  border-radius: 999px;
   cursor: pointer;
   position: relative;
   transition: transform .12s, box-shadow .12s, filter .12s;
-  box-shadow: 0 4px 12px rgba(44, 90, 160, .28);
+  box-shadow: 0 8px 20px rgba(18, 63, 109, .24);
 }
 
-.btn-submit:hover:not(:disabled) { filter: brightness(1.07); transform: translateY(-1px); }
-.btn-submit:active:not(:disabled) { transform: translateY(0); }
+@media (hover: hover) { .btn-submit:hover:not(:disabled) { background: var(--sky); transform: translateY(-1px); } }
+.btn-submit:active:not(:disabled) { transform: scale(.99); }
 .btn-submit:disabled { opacity: .65; cursor: wait; }
 
 .btn-loader {
@@ -398,7 +404,7 @@ select {
   font-weight: 600;
   padding: 5px 11px;
   border-radius: 100px;
-  background: var(--ice);
+  background: linear-gradient(180deg, #f7fafd 0, #eef4fb 340px, #f4f7fb 100%);
   color: var(--ink-2);
   border: 1px solid var(--border);
 }
@@ -436,7 +442,7 @@ select {
   text-align: center;
 }
 
-.fc-day.today { border-color: var(--sky-light); background: var(--ice); }
+.fc-day.today { border-color: var(--sky-light); background: linear-gradient(180deg, #f7fafd 0, #eef4fb 340px, #f4f7fb 100%); }
 
 .fc-name {
   font-size: .74rem;
@@ -470,7 +476,7 @@ select {
   transition: background .14s;
 }
 
-.btn-share:hover { background: var(--ice); }
+.btn-share:hover { background: linear-gradient(180deg, #f7fafd 0, #eef4fb 340px, #f4f7fb 100%); }
 
 /* ---------- content ---------- */
 
@@ -478,8 +484,9 @@ select {
   background: var(--white);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 26px 22px;
+  padding: 30px 26px;
   margin-bottom: 34px;
+  box-shadow: var(--shadow);
 }
 
 .content h2 {
@@ -578,4 +585,11 @@ details p:last-child { padding-bottom: 14px; }
 @media print {
   .snow-bg, .calc-form, .btn-share { display: none !important; }
   body { background: #fff; }
+}
+
+:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+.input-icon svg { width: 18px; height: 18px; display: block; color: var(--ink-3); }
+@media (max-width: 560px) {
+  .calculator-card { padding: 22px 18px; }
+  .content { padding: 24px 18px; }
 }

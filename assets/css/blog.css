@@ -23,6 +23,7 @@
 }
 
 .post-body {
+  box-shadow: var(--shadow);
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -153,24 +154,21 @@
   width: .82em;
   height: .82em;
   flex: none;
-  color: var(--sky-light);
-  animation: flake-spin 14s linear infinite;
+  color: #eaf3fd;
+  background: var(--sky-deep);
+  border-radius: 22%;
+  padding: .16em;
+  box-shadow: 0 6px 16px rgba(18, 63, 109, .22);
 }
-
-@keyframes flake-spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .blog-flake { animation: none; }
-}
+.blog-flake svg { width: 100%; height: 100%; display: block; }
 
 .blog-nav {
   display: flex;
   justify-content: center;
   gap: 6px;
   margin: 0 0 6px;
+  flex-wrap: wrap;
+  padding: 0 12px;
 }
 .blog-nav a {
   display: inline-block;
@@ -178,7 +176,7 @@
   font-weight: 600;
   color: var(--ink-2);
   text-decoration: none;
-  padding: 5px 13px;
+  padding: 10px 15px; min-height: 44px; box-sizing: border-box;
   border-radius: 100px;
   border: 1px solid var(--border);
   background: var(--white);
@@ -192,7 +190,7 @@
   color: inherit;
   background: var(--white);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 17px 19px;
   margin: 0 0 34px;
   transition: border-color .14s, box-shadow .14s, transform .14s;
@@ -219,6 +217,8 @@
   display: flex;
   justify-content: center;
   gap: 6px;
+  flex-wrap: wrap;
+  padding: 0 12px;
 }
 .site-nav-wrap a {
   display: inline-block;
@@ -226,7 +226,7 @@
   font-weight: 600;
   color: var(--ink-2);
   text-decoration: none;
-  padding: 5px 13px;
+  padding: 10px 15px; min-height: 44px; box-sizing: border-box;
   border-radius: 100px;
   border: 1px solid var(--border);
   background: var(--white);
@@ -264,7 +264,7 @@
   color: inherit;
   background: var(--white);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 16px 18px;
   height: 100%;
   transition: border-color .14s, box-shadow .14s, transform .14s;
@@ -305,7 +305,8 @@
 
 @media print {
   .site-header, .site-nav, .post-list, .cta { display: none !important; }
-  .post-body { border: none; padding: 0; }
+  .post-body {
+  box-shadow: var(--shadow); border: none; padding: 0; }
   .post-body details { border: none; }
   .post-body .faq-body { display: block !important; }
   body { background: #fff; }

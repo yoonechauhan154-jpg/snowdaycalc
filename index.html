@@ -7,7 +7,7 @@
 <title>Snow Day Calculator - Will School Be Closed Tomorrow?</title>
 <meta name="description" content="Enter your ZIP code to see the probability of a snow day tomorrow. Uses live weather data to predict school closures based on snowfall, temperature, and timing.">
 <link rel="canonical" href="https://snowdaycalc.netlify.app/">
-<meta name="theme-color" content="#2c5aa0">
+<meta name="theme-color" content="#123f6d">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Snow Day Calculator - Will School Be Closed Tomorrow?">
 <meta property="og:description" content="Check the probability of a snow day for your school. Uses live weather forecasts to predict closures.">
@@ -26,7 +26,7 @@
 <link rel="dns-prefetch" href="https://geocoding-api.open-meteo.com">
 <link rel="stylesheet" href="assets/css/styles.css">
 <link rel="stylesheet" href="assets/css/blog.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
 <script type="application/ld+json">
 {
@@ -68,11 +68,11 @@
   <nav class="site-nav-wrap" aria-label="Main">
     <ul>
       <li><a href="index.html" aria-current="page">Calculator</a></li>
-      <li><a href="blog/">Guides</a>
-      <a href="about/">About</a>
-      <a href="privacy/">Privacy</a>
-      <a href="contact/">Contact</a>
-      <a href="disclaimer/">Disclaimer</a></li>
+      <li><a href="blog/">Guides</a></li>
+      <li><a href="about/">About</a></li>
+      <li><a href="privacy/">Privacy</a></li>
+      <li><a href="contact/">Contact</a></li>
+      <li><a href="disclaimer/">Disclaimer</a></li>
     </ul>
   </nav>
 </header>
@@ -86,7 +86,7 @@
         <label for="location">Where are you?</label>
         <div class="input-wrapper">
           <input type="text" id="location" name="location" placeholder="ZIP code or city (e.g., 10001 or Boston)" required autocomplete="off" inputmode="text">
-          <span class="input-icon" aria-hidden="true">📍</span>
+          <span class="input-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
         </div>
         <p class="field-hint">We'll find your latitude/longitude automatically</p>
       </div>
@@ -221,11 +221,15 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <nav aria-label="Footer">
+    <nav class="blog-nav" aria-label="Footer">
       <a href="index.html">Calculator</a>
       <a href="blog/">Guides</a>
+      <a href="about/">About</a>
+      <a href="privacy/">Privacy</a>
+      <a href="contact/">Contact</a>
+      <a href="disclaimer/">Disclaimer</a>
     </nav>
-    <p>Built with ❄️ using Open-Meteo weather data. Not affiliated with any school district.</p>
+    <p>Built with Open-Meteo weather data. Not affiliated with any school district.</p>
     <p><a href="#calc-form">Check another location →</a></p>
   </div>
 </footer>
