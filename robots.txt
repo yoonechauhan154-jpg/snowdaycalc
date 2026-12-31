@@ -1,0 +1,11 @@
+# Snow Day Calculator
+# https://snowdaycalc.netlify.app/
+
+User-agent: *
+Allow: /
+
+# Nothing sensitive or generated-at-runtime lives here.
+Disallow: /test/
+Disallow: /build/
+
+Sitemap: https://snowdaycalc.netlify.app/sitemap.xml

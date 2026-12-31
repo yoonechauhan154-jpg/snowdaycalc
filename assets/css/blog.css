@@ -1,0 +1,312 @@
+/* ============================================================
+   Blog styles — layered on top of the calculator's styles.css
+   ============================================================ */
+
+.post { padding: 30px 0 10px; }
+
+.post h1 {
+  font-size: clamp(1.65rem, 5.4vw, 2.3rem);
+  line-height: 1.18;
+  margin: 0 0 8px;
+  letter-spacing: -.022em;
+  font-weight: 800;
+  color: var(--ink);
+  max-width: 24ch;
+}
+
+.post-meta {
+  margin: 0 0 22px;
+  font-size: .85rem;
+  color: var(--ink-3);
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.post-body {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px 22px;
+  margin-bottom: 26px;
+}
+
+.post-body h2 {
+  font-size: clamp(1.2rem, 3.4vw, 1.45rem);
+  margin: 34px 0 12px;
+  letter-spacing: -.015em;
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--ink);
+  scroll-margin-top: 76px;
+}
+.post-body h2:first-child { margin-top: 0; }
+
+.post-body h3 {
+  font-size: 1.04rem;
+  margin: 24px 0 8px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.post-body p { margin: 0 0 14px; color: var(--ink-2); }
+.post-body ul, .post-body ol { margin: 0 0 16px; padding-left: 22px; color: var(--ink-2); }
+.post-body li { margin-bottom: 8px; }
+.post-body strong { color: var(--ink); font-weight: 650; }
+.post-body a { color: var(--sky); font-weight: 550; }
+.post-body a:hover { text-decoration: underline; }
+
+.post-body code {
+  background: var(--ice);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: .88em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.post-body blockquote {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  background: var(--brand-soft);
+  border-left: 4px solid var(--sky);
+  border-radius: 0 10px 10px 0;
+}
+.post-body blockquote p { margin: 0; color: var(--ink); font-weight: 550; }
+.post-body hr { border: none; border-top: 1px solid var(--line); margin: 26px 0; }
+
+/* tables scroll horizontally rather than forcing page overflow */
+.table-wrap { overflow-x: auto; margin: 0 0 20px; -webkit-overflow-scrolling: touch; }
+.post-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .92rem;
+  min-width: 460px;
+}
+.post-body th, .post-body td {
+  padding: 9px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.post-body th {
+  font-size: .74rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--ink-3);
+  font-weight: 700;
+  background: var(--ice);
+}
+.post-body tbody tr:last-child td { border-bottom: none; }
+
+/* FAQ accordion */
+.post-body details {
+  background: #fbfdff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.post-body summary {
+  padding: 13px 15px;
+  font-weight: 650;
+  font-size: .97rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+}
+.post-body summary::-webkit-details-marker { display: none; }
+.post-body summary::after { content: "+"; font-size: 1.3rem; color: var(--ink-3); font-weight: 400; line-height: 1; flex: none; }
+.post-body details[open] summary { border-bottom: 1px solid var(--border); }
+.post-body details[open] summary::after { content: "\2212"; }
+.post-body .faq-body { padding: 13px 15px; }
+.post-body .faq-body p { margin: 0; }
+
+/* ---------- shared chrome: header, nav, skip link, CTA ---------- */
+
+.skip-link {
+  position: absolute;
+  left: -9999px; top: 0;
+  background: var(--sky); color: #fff;
+  padding: 10px 16px; z-index: 100;
+  border-radius: 0 0 8px 0; font-weight: 600; font-size: .9rem;
+}
+.skip-link:focus { left: 0; }
+
+.blog-brand {
+  margin: 0;
+  font-size: clamp(1.7rem, 6vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--sky-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  line-height: 1.2;
+}
+
+.blog-flake {
+  width: .82em;
+  height: .82em;
+  flex: none;
+  color: var(--sky-light);
+  animation: flake-spin 14s linear infinite;
+}
+
+@keyframes flake-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-flake { animation: none; }
+}
+
+.blog-nav {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 0 6px;
+}
+.blog-nav a {
+  display: inline-block;
+  font-size: .86rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-decoration: none;
+  padding: 5px 13px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: var(--white);
+}
+.blog-nav a:hover { color: var(--sky); border-color: var(--sky-light); }
+.blog-nav a[aria-current="page"] { color: var(--sky); background: var(--ice); }
+
+.cta {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 17px 19px;
+  margin: 0 0 34px;
+  transition: border-color .14s, box-shadow .14s, transform .14s;
+}
+.cta:hover { border-color: var(--sky-light); box-shadow: var(--shadow); transform: translateY(-1px); }
+.cta .cta-eyebrow {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--sky);
+  font-weight: 800;
+  margin: 0 0 4px;
+}
+.cta .cta-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 4px; }
+.cta .cta-desc { font-size: .88rem; color: var(--ink-3); margin: 0; line-height: 1.5; }
+
+/* ---------- top nav (calculator page) ---------- */
+
+.site-nav-wrap { margin: 0 0 6px; }
+.site-nav-wrap ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.site-nav-wrap a {
+  display: inline-block;
+  font-size: .86rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-decoration: none;
+  padding: 5px 13px;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  background: var(--white);
+}
+.site-nav-wrap a:hover { color: var(--sky); border-color: var(--sky-light); }
+.site-nav-wrap a[aria-current="page"] { color: var(--sky); background: var(--ice); }
+
+/* ---------- listing page ---------- */
+
+.listing-head { padding: 30px 0 6px; }
+.listing-head h1 {
+  font-size: clamp(1.7rem, 6vw, 2.4rem);
+  margin: 0 0 10px;
+  letter-spacing: -.02em;
+  font-weight: 800;
+  color: var(--ink);
+}
+.listing-head p { color: var(--ink-2); max-width: 60ch; margin: 0 0 22px; }
+
+.post-list {
+  list-style: none;
+  margin: 0 0 30px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 700px) { .post-list { grid-template-columns: 1fr 1fr; } }
+
+.post-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  text-decoration: none;
+  color: inherit;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  height: 100%;
+  transition: border-color .14s, box-shadow .14s, transform .14s;
+}
+.post-card:hover {
+  border-color: var(--sky-light);
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+.post-card:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+
+.post-card-num {
+  font-size: .8rem;
+  font-weight: 800;
+  color: var(--sky-light);
+  flex: none;
+  padding-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.post-card-body { display: block; }
+
+.post-card-title {
+  display: block;
+  font-size: 1.03rem;
+  font-weight: 700;
+  line-height: 1.32;
+  margin-bottom: 5px;
+  color: var(--ink);
+}
+
+.post-card-desc {
+  display: block;
+  font-size: .87rem;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+
+@media print {
+  .site-header, .site-nav, .post-list, .cta { display: none !important; }
+  .post-body { border: none; padding: 0; }
+  .post-body details { border: none; }
+  .post-body .faq-body { display: block !important; }
+  body { background: #fff; }
+}

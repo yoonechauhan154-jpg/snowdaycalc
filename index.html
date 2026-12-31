@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="M1YjQAW4yUcGdfV3wzRKm0Jg1PF62shxCUXvw33pRqE" />
+<title>Snow Day Calculator - Will School Be Closed Tomorrow?</title>
+<meta name="description" content="Enter your ZIP code to see the probability of a snow day tomorrow. Uses live weather data to predict school closures based on snowfall, temperature, and timing.">
+<link rel="canonical" href="https://snowdaycalc.netlify.app/">
+<meta name="theme-color" content="#2c5aa0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Snow Day Calculator - Will School Be Closed Tomorrow?">
+<meta property="og:description" content="Check the probability of a snow day for your school. Uses live weather forecasts to predict closures.">
+<meta property="og:image" content="https://snowdaycalc.netlify.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Snow Day Calculator — will school be closed tomorrow?">
+<meta property="og:site_name" content="Snow Day Calculator">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Snow Day Calculator - Will School Be Closed Tomorrow?">
+<meta name="twitter:description" content="Enter your ZIP code to see the probability of a snow day tomorrow, using live weather data.">
+<meta name="twitter:image" content="https://snowdaycalc.netlify.app/og-image.png">
+
+<link rel="preconnect" href="https://api.open-meteo.com">
+<link rel="dns-prefetch" href="https://geocoding-api.open-meteo.com">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/blog.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Snow Day Calculator",
+  "url": "https://snowdaycalc.netlify.app/",
+  "applicationCategory": "WeatherApplication",
+  "operatingSystem": "Any",
+  "description": "Predicts the probability of school closures due to snow using live weather forecasts from Open-Meteo.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": [
+    "Live weather forecast integration",
+    "Snowfall, temperature, and timing analysis",
+    "School type and district strictness factors",
+    "0-100% probability with explanation"
+  ]
+}
+</script>
+</head>
+<body>
+<div class="snow-bg" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="wrap">
+    <h1 class="site-title">
+      <svg class="site-flake" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M12 2v20M4.2 7l15.6 10M19.8 7L4.2 17"/>
+          <path d="M12 5.4l-2-2M12 5.4l2-2M12 18.6l-2 2M12 18.6l2 2"/>
+          <path d="M6.5 9.1L3.7 8.5M6.5 9.1l-.6-2.8M17.5 14.9l2.8.6M17.5 14.9l.6 2.8"/>
+          <path d="M17.5 9.1l2.8-.6M17.5 9.1l.6-2.8M6.5 14.9l-2.8.6M6.5 14.9l-.6 2.8"/>
+        </g>
+      </svg>
+      Snow Day Calculator
+    </h1>
+    <p class="site-tagline">Will school be closed tomorrow?</p>
+  </div>
+  <nav class="site-nav-wrap" aria-label="Main">
+    <ul>
+      <li><a href="index.html" aria-current="page">Calculator</a></li>
+      <li><a href="blog/">Guides</a>
+      <a href="about/">About</a>
+      <a href="privacy/">Privacy</a>
+      <a href="contact/">Contact</a>
+      <a href="disclaimer/">Disclaimer</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section class="calculator-card" aria-labelledby="calc-title">
+    <h2 id="calc-title" class="visually-hidden">Snow Day Probability Calculator</h2>
+
+    <form id="calc-form" class="calc-form" novalidate>
+      <div class="field-group">
+        <label for="location">Where are you?</label>
+        <div class="input-wrapper">
+          <input type="text" id="location" name="location" placeholder="ZIP code or city (e.g., 10001 or Boston)" required autocomplete="off" inputmode="text">
+          <span class="input-icon" aria-hidden="true">📍</span>
+        </div>
+        <p class="field-hint">We'll find your latitude/longitude automatically</p>
+      </div>
+
+      <div class="field-row">
+        <div class="field-group">
+          <label for="school-type">School type</label>
+          <select id="school-type" name="schoolType">
+            <option value="public">Public School</option>
+            <option value="private">Private School</option>
+            <option value="college">College / University</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="strictness">How strict is your district?</label>
+          <div class="slider-wrapper">
+            <input type="range" id="strictness" name="strictness" min="0" max="100" value="50" aria-label="District strictness: 0 = never closes, 100 = closes easily">
+            <div class="slider-labels">
+              <span>Never closes</span>
+              <span>Sometimes</span>
+              <span>Closes easily</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit" id="submit-btn">
+        <span class="btn-text">Check Snow Day Odds</span>
+        <span class="btn-loader" aria-hidden="true"></span>
+      </button>
+    </form>
+
+    <div id="error-message" class="error-message" hidden></div>
+
+    <div id="results" class="results" hidden>
+      <div class="probability-ring" role="img" aria-label="Snow day probability">
+        <svg class="ring-svg" viewBox="0 0 120 120">
+          <circle class="ring-bg" cx="60" cy="60" r="54"></circle>
+          <circle class="ring-progress" cx="60" cy="60" r="54" stroke-dasharray="339" stroke-dashoffset="339"></circle>
+        </svg>
+        <div class="probability-value">
+          <span class="prob-number" id="prob-number">0</span><span class="prob-suffix">%</span>
+        </div>
+      </div>
+
+      <p class="prob-verdict" id="prob-verdict">Enter your location to see the odds</p>
+      <p class="prob-explanation" id="prob-explanation"></p>
+
+      <div class="forecast-mini" id="forecast-mini" hidden>
+        <h3>Next 3 Days</h3>
+        <div class="forecast-days" id="forecast-days"></div>
+      </div>
+
+      <button type="button" class="btn-share" id="share-btn">Share Result</button>
+    </div>
+  </section>
+
+  <section class="content" aria-labelledby="content-title">
+    <h2 id="content-title">How Do Schools Decide on Snow Days?</h2>
+
+    <p>Every winter morning, superintendents across the country face the same dilemma: keep schools open or call a snow day? It's not just about how much snow falls — it's a calculation involving timing, temperature, road conditions, and district policy.</p>
+
+    <h3>The Key Factors</h3>
+
+    <ul class="factor-list">
+      <li>
+        <strong>Snowfall Amount & Timing</strong> — The biggest factor. Most districts use 2–3 inches as a baseline, but <em>when</em> it falls matters more. Snow overnight (midnight–7 AM) catches plows off guard. Snow during the day gives crews time to clear roads before dismissal.
+      </li>
+      <li>
+        <strong>Temperature & Wind Chill</strong> — Extreme cold (wind chill below –20 °F) can close schools even without snow. Frostbite risk at bus stops and walking routes becomes a liability.
+      </li>
+      <li>
+        <strong>Ice & Freezing Rain</strong> — Often more dangerous than snow. A quarter-inch of ice on roads and power lines shuts things down faster than 6 inches of fluffy powder.
+      </li>
+      <li>
+        <strong>District Resources & Geography</strong> — Rural districts with long bus routes on untreated roads close more readily than urban districts with fleets of plows and salt trucks. Hilly terrain adds risk.
+      </li>
+      <li>
+        <strong>School Type</strong> — Public districts follow centralized policies. Private schools and colleges often have more autonomy and may stay open when public schools close (or vice versa).
+      </li>
+    </ul>
+
+    <h3>How This Calculator Works</h3>
+
+    <p>We fetch a live 48-hour forecast from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> for your location, then apply a weighted rule set:</p>
+
+    <ol class="algo-steps">
+      <li><strong>Snowfall score</strong> — 0–2″ = low, 2–6″ = medium, 6″+ = high. Overnight timing adds a multiplier.</li>
+      <li><strong>Temperature score</strong> — Wind chill below –20 °F adds significant probability.</li>
+      <li><strong>Ice/Freezing rain score</strong> — Any measurable ice bumps probability sharply.</li>
+      <li><strong>School-type modifier</strong> — Private schools ×0.85, colleges ×0.9 (they close less often).</li>
+      <li><strong>Strictness slider</strong> — Your local knowledge adjusts the baseline ±25%.</li>
+      <li><strong>Final probability</strong> — Weighted sum, clamped 0–100%.</li>
+    </ol>
+
+    <p class="disclaimer"><strong>Disclaimer:</strong> This is a probabilistic estimate for fun and planning, not an official closure prediction. Always check your district's official channels (website, social media, automated calls) for the final decision.</p>
+
+    <h3>Frequently Asked Questions</h3>
+
+    <details>
+      <summary>How accurate is this calculator?</summary>
+      <p>It's a rule-based estimate using live weather data, not a crystal ball. Real closure decisions involve human judgment, local road conditions, staffing, and politics. Treat it as a <strong>planning tool</strong> — if it says 80%, pack lunches the night before. If it says 10%, don't bet the sled on it.</p>
+    </details>
+
+    <details>
+      <summary>What snowfall amount usually causes school closures?</summary>
+      <p>There's no universal number. Many Midwest and Northeast districts use 2–3 inches as a soft threshold. Southern districts might close at a dusting. The <strong>timing</strong> often matters more than the total — 3 inches overnight is worse than 6 inches during the day.</p>
+    </details>
+
+    <details>
+      <summary>Does wind chill really close schools?</summary>
+      <p>Yes. Most districts have a wind-chill threshold (often –15 °F to –25 °F) where they'll close for cold alone. The risk of frostbite for kids waiting at bus stops or walking becomes a safety and liability issue.</p>
+    </details>
+
+    <details>
+      <summary>Why does my private school stay open when public schools close?</summary>
+      <p>Private schools don't follow the district superintendent's call. They have their own administration, often shorter bus routes (or none), and different liability calculations. Some pride themselves on "never closing."</p>
+    </details>
+
+    <details>
+      <summary>Can I use this for college closures?</summary>
+      <p>Yes — select "College / University" as the school type. Colleges weigh commuter safety (many students drive) and campus maintenance differently. They also cancel individual classes more often than full campus closures.</p>
+    </details>
+
+    <details>
+      <summary>Where does the weather data come from?</summary>
+      <p>We use the <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> free weather API — no API key required. It provides hourly forecasts for snowfall, temperature, wind, precipitation type, and more. Geocoding (ZIP → coordinates) uses their free geocoding endpoint.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="index.html">Calculator</a>
+      <a href="blog/">Guides</a>
+    </nav>
+    <p>Built with ❄️ using Open-Meteo weather data. Not affiliated with any school district.</p>
+    <p><a href="#calc-form">Check another location →</a></p>
+  </div>
+</footer>
+
+<script src="assets/js/app.js"></script>
+</body>
+</html>
